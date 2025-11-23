@@ -1,0 +1,7 @@
+Django
+djangorestframework
+drf-yasg
+joblib
+djangorestframework-simplejwt
+python-dotenv
+mysqlclient

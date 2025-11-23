@@ -1,0 +1,55 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: proj_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: albayrak123
+      MYSQL_DATABASE: proj
+    ports:
+       - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  api:
+    build:
+      context: ./Services/api
+      dockerfile: api.Dockerfile
+    container_name: api_service
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      DB_NAME: proj
+      DB_USER: root
+      DB_PASSWORD: albayrak123
+      DB_HOST: db
+      DB_PORT: 3306
+    volumes:
+      - ./model_volume:/model_volume
+
+  trainer:
+    build:
+      context: ./MLTrain
+      dockerfile: trainer.Dockerfile
+    container_name: trainer_service
+    depends_on:
+      - db
+    volumes:
+      - ./model_volume:/model_volume
+    restart: always
+
+  scraper:
+    build:
+      context: ./wepscraping
+      dockerfile: scraper.Dockerfile
+    container_name: scraper_service
+    depends_on:
+      - db
+    restart: always
+
+volumes:
+  mysql_data:
+  model_volume:
