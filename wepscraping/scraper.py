@@ -1,25 +1,19 @@
-import time
 import os
-import pandas as pd
-from data.conflict_data import collect_all_products
+import subprocess
 
-SAVE_PATH = "/scraper_output/products.csv"  # docker volume içine yazacağız
+SCRAPER_PATH = "/app/Scraping/amazon_scraper.py"
+OUTPUT_DIR = "/app/ScraperOutput"
 
-def run_scraper():
-    print("SCRAPER BAŞLADI...")
+def run():
+    print(">>> Scraper başlıyor...")
 
-    while True:
-        print("Veriler çekiliyor...")
+    # output klasörü oluştur
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
 
-        data = collect_all_products()
+    # amazon_scraper'ı çalıştır
+    subprocess.run(["python", SCRAPER_PATH], check=True)
 
-        df = pd.DataFrame(data)
-        os.makedirs("/scraper_output", exist_ok=True)
-        df.to_csv(SAVE_PATH, index=False)
-
-        print(f"CSV kaydedildi → {SAVE_PATH}")
-        print("Scraper 1 saat uyuyor...")
-        time.sleep(3600)  # 1 saat
+    print(">>> Scraper tamamlandı.")
 
 if __name__ == "__main__":
-    run_scraper()
+    run()

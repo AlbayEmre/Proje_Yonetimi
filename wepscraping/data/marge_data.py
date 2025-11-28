@@ -1,5 +1,4 @@
-from .hepsiburada import fetch_hepsiburada
-from .trendyol import fetch_trendyol
+from amazon_scraper import fetch_amazon
 
 def collect_all_products():
     """
@@ -7,10 +6,10 @@ def collect_all_products():
     Dönen format ML training için hazırdır.
     """
 
-    hb = fetch_hepsiburada()
-    ty = fetch_trendyol()
-
-    merged = hb + ty
+    amazon = fetch_amazon()
+    
+   #other = other_sources()
+    merged = amazon # + other
 
     normalized = []
     for item in merged:
