@@ -9,7 +9,7 @@ import pandas as pd
 # ==========================
 # 1. AYARLAR
 # ==========================
-#I0WWPKQLDNIZ6CEXS9LZGM64NLYKBB96RHT8ZRSF1NQSNVFTDGICXDBWZHUZKI8V5T3SOSLKL0MZF1DT
+
 API_KEY = os.environ.get("SCRAPINGBEE_API_KEY")
 if not API_KEY:
     raise RuntimeError("SCRAPINGBEE_API_KEY ortam değişkeni tanımlı değil. Lütfen key'i ayarla.")
